@@ -47,7 +47,7 @@
   body,
 )
 
-#let page-numbering(n, ..rest) = [#n]
+#let page-numbering(n, ..rest) = [第 #n 页]
 
 #let cover-line(value) = [
   #align(center)[#text(size: 15pt)[#value]]
@@ -102,7 +102,19 @@
 #pagebreak()
 
 #counter(page).update(1)
-#set page(numbering: page-numbering)
+#set page(
+  numbering: page-numbering,
+  number-align: center + bottom,
+  header-ascent: 30%,
+  header: [
+    #set text(size: 11pt)
+    #box(width: 100%)[
+      #align(center)[云计算技术课程设计报告]
+      #v(3pt)
+      #line(length: 100%, stroke: 0.5pt + luma(120))
+    ]
+  ],
+)
 
 = 摘要
 
