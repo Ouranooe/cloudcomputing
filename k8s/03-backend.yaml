@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: swr.cn-north-4.myhuaweicloud.com/<YOUR_ORG>/backend:v1
+          image: swr.cn-southwest-2.myhuaweicloud.com/cloudcomputing/backend:v1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
