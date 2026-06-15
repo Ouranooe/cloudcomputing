@@ -75,7 +75,7 @@
 ]
 
 #let cover-row(label, value) = grid(
-  columns: (2.5cm, 7.2cm),
+  columns: (3.2cm, 7.2cm),
   column-gutter: 0.6cm,
   align: (right + horizon, center + horizon),
   text(size: 15pt)[#label：],
@@ -83,14 +83,11 @@
 )
 
 #align(center)[
-  #v(0.5cm)
-  #text(size: 12pt)[2026 年~2027 年 第一学期《云计算技术》课程设计]
+  #v(1.0cm)
+  #image("img/西南交通大学.png", width: 12cm)
 
   #v(1.0cm)
-  #image("img/西南交通大学.png", width: 11.8cm)
-
-  #v(1.0cm)
-  #image("img/校徽.jpg", width: 3.6cm)
+  #image("img/校徽.jpg", width: 4cm)
 
   #v(0.8cm)
   #text(size: 20pt, weight: "bold")[《云计算技术》]
@@ -101,17 +98,16 @@
   #v(1.00cm)
   #grid(
     columns: (1fr),
-    row-gutter: 0.55cm,
-    cover-row([专业], [软件工程]),
-    cover-row([学号姓名], [2023115323侯懿  
-    \
-    2023111767吴昶之]),
-    cover-row([班级], [软件 2023-02 班]),
-    cover-row([任课老师], [丛荣]),
+    row-gutter: 0.40cm,
+    cover-row([年　　级], [2023 级]),
+    cover-row([学　　院], [计算机与人工智能学院]),
+    cover-row([专　　业], [软件工程]),
+    cover-row([教学班级], [软件 2023-02 班]),
+    cover-row([姓　　名], [侯懿、吴昶之]),
+    cover-row([学　　号], [2023115323、2023111767]),
+    cover-row([指导教师], [丛荣]),
+    cover-row([完成日期], [#datetime.today().display("[year] 年 [month] 月 [day] 日")]),
   )
-
-  #v(1fr)
-  #text(size: 14pt)[#datetime.today().display("[year] 年 [month] 月 [day] 日")]
 ]
 
 #pagebreak()
