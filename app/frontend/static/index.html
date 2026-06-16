@@ -3,55 +3,268 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>云计算课程设计</title>
+    <title>云计算技术课程设计</title>
     <style>
+        :root {
+            --bg-1: #08152d;
+            --bg-2: #0d2b57;
+            --bg-3: #13488a;
+            --panel: rgba(7, 20, 45, 0.78);
+            --border: rgba(139, 197, 255, 0.18);
+            --text: #eaf4ff;
+            --muted: #a9c4e8;
+            --accent: #65b2ff;
+            --accent-strong: #2d87ff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            max-width: 760px;
-            margin: 48px auto;
-            padding: 0 24px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            line-height: 1.6;
-        }
-        .card {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             padding: 24px;
-            border: 1px solid #ddd;
+            font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(105, 181, 255, 0.24), transparent 32%),
+                radial-gradient(circle at bottom right, rgba(76, 151, 255, 0.22), transparent 28%),
+                linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+        }
+
+        .shell {
+            width: min(920px, 100%);
+            padding: 30px;
+            border-radius: 22px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            box-shadow: 0 28px 70px rgba(1, 10, 25, 0.45);
+            backdrop-filter: blur(16px);
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(30px, 4vw, 44px);
+            line-height: 1.08;
+        }
+
+        .subtitle {
+            margin: 0 0 24px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .members {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .member {
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(144, 202, 255, 0.12);
+        }
+
+        .member strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 20px;
+        }
+
+        .member span {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .section {
+            padding: 20px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(144, 202, 255, 0.12);
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .section p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin: 18px 0 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 12px;
             border-radius: 12px;
+            border: 1px solid rgba(145, 201, 255, 0.16);
+            background: rgba(1, 10, 25, 0.34);
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
         }
+
+        input::placeholder {
+            color: #87a9cf;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
         button {
-            padding: 8px 14px;
+            border: 0;
+            border-radius: 12px;
+            padding: 12px 18px;
+            color: white;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
+            box-shadow: 0 12px 26px rgba(37, 122, 255, 0.28);
         }
+
         pre {
-            padding: 12px;
-            background: #f6f8fa;
-            border-radius: 8px;
+            margin: 0;
+            padding: 16px;
+            min-height: 180px;
+            border-radius: 14px;
+            background: rgba(0, 6, 18, 0.46);
+            border: 1px solid rgba(131, 193, 255, 0.12);
+            color: #dff0ff;
+            line-height: 1.55;
             overflow: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        @media (max-width: 720px) {
+            .shell {
+                padding: 20px;
+            }
+
+            .members,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="card">
+    <main class="shell">
         <h1>云计算技术课程设计</h1>
-        <p>姓名：&lt;YOUR_NAME&gt;</p>
-        <p>学号：&lt;YOUR_STUDENT_ID&gt;</p>
-        <p>班级：&lt;YOUR_CLASS&gt;</p>
+        <p class="subtitle">页面只保留成员信息和接口测试，用来演示前端、后端与 Redis 的连通情况。</p>
 
-        <h2>后端连通性测试</h2>
-        <button onclick="pingBackend()">请求 /api/ping</button>
-        <pre id="result">点击按钮测试 Flask 后端接口。</pre>
-    </div>
+        <section class="members">
+            <div class="member">
+                <strong>侯懿</strong>
+                <span>学号：2023115323</span>
+            </div>
+            <div class="member">
+                <strong>吴昶之</strong>
+                <span>学号：2023111767</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>接口测试</h2>
+            <p>可以直接测试后端健康检查，也可以写入并读取 Redis 中的测试键值。</p>
+
+            <div class="form-row">
+                <input id="redis-key" type="text" value="testkey" placeholder="键名">
+                <input id="redis-value" type="text" value="hello" placeholder="键值">
+            </div>
+
+            <div class="toolbar">
+                <button onclick="pingBackend()">测试 /api/ping</button>
+                <button onclick="setRedisValue()">写入 Redis</button>
+                <button onclick="getRedisValue()">读取 Redis</button>
+            </div>
+
+            <pre id="result">页面已加载，等待接口测试结果。</pre>
+        </section>
+    </main>
 
     <script>
-        async function pingBackend() {
-            const result = document.getElementById("result");
-            result.textContent = "请求中...";
+        const result = document.getElementById("result");
 
+        function render(data) {
+            result.textContent = JSON.stringify(data, null, 2);
+        }
+
+        function renderError(error) {
+            result.textContent = `请求失败：${error}`;
+        }
+
+        function getRedisFormData() {
+            return {
+                key: document.getElementById("redis-key").value || "testkey",
+                value: document.getElementById("redis-value").value || "hello"
+            };
+        }
+
+        async function pingBackend() {
+            result.textContent = "正在请求 /api/ping ...";
             try {
                 const response = await fetch("/api/ping");
                 const data = await response.json();
-                result.textContent = JSON.stringify(data, null, 2);
+                render({
+                    action: "ping",
+                    http_status: response.status,
+                    response: data
+                });
             } catch (error) {
-                result.textContent = `请求失败：${error}`;
+                renderError(error);
+            }
+        }
+
+        async function setRedisValue() {
+            const { key, value } = getRedisFormData();
+            result.textContent = `正在写入 Redis: ${key}=${value}`;
+            try {
+                const response = await fetch(`/api/redis/set?key=${encodeURIComponent(key)}&value=${encodeURIComponent(value)}`);
+                const data = await response.json();
+                render({
+                    action: "redis_set",
+                    http_status: response.status,
+                    response: data
+                });
+            } catch (error) {
+                renderError(error);
+            }
+        }
+
+        async function getRedisValue() {
+            const { key } = getRedisFormData();
+            result.textContent = `正在读取 Redis: ${key}`;
+            try {
+                const response = await fetch(`/api/redis/get?key=${encodeURIComponent(key)}`);
+                const data = await response.json();
+                render({
+                    action: "redis_get",
+                    http_status: response.status,
+                    response: data
+                });
+            } catch (error) {
+                renderError(error);
             }
         }
     </script>
