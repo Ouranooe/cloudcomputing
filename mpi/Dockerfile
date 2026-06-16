@@ -1,13 +1,19 @@
 FROM python:3.11-slim
 
-WORKDIR /opt/mpi
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends openmpi-bin libopenmpi-dev gcc \
+RUN apt-get update && apt-get install -y \
+    openmpi-bin \
+    libopenmpi-dev \
+    openssh-server \
+    gcc \
+    g++ \
+    && mkdir -p /var/run/sshd \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip install --no-cache-dir mpi4py matplotlib
+RUN pip install --no-cache-dir mpi4py numpy
 
-COPY . .
+WORKDIR /app
 
-CMD ["mpirun", "-n", "4", "python", "mpi_integral.py"]
+ENV OMPI_ALLOW_RUN_AS_ROOT=1
+ENV OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
+
+CMD ["python", "-c", "from mpi4py import MPI; print('mpi4py ok, rank', MPI.COMM_WORLD.Get_rank())"]
