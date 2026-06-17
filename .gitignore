@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Local benchmark outputs
+mpi/benchmark_results.csv
+mpi/speedup.png
+benchmark_results.csv
+speedup.png
+
+# Local environment files
+.env
+*.env
+
+# OS/editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Course local materials and generated screenshots
+课程设计任务书-final.pdf
+report/screenshots/*.png
+report/screenshots/*.jpg
+report/screenshots/*.jpeg

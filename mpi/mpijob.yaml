@@ -1,0 +1,39 @@
+apiVersion: kubeflow.org/v1
+kind: MPIJob
+metadata:
+  name: mpi-integral
+  namespace: default
+spec:
+  slotsPerWorker: 2
+  runPolicy:
+    cleanPodPolicy: Running
+  mpiReplicaSpecs:
+    Launcher:
+      replicas: 1
+      template:
+        spec:
+          containers:
+            - name: launcher
+              image: swr.cn-north-4.myhuaweicloud.com/<YOUR_ORG>/mpi-integral:v1
+              command:
+                - mpirun
+                - -n
+                - "4"
+                - python
+                - /opt/mpi/mpi_integral.py
+                - --steps
+                - "10000000"
+    Worker:
+      replicas: 2
+      template:
+        spec:
+          containers:
+            - name: worker
+              image: swr.cn-north-4.myhuaweicloud.com/<YOUR_ORG>/mpi-integral:v1
+              resources:
+                requests:
+                  cpu: "1"
+                  memory: "1Gi"
+                limits:
+                  cpu: "1"
+                  memory: "1Gi"
